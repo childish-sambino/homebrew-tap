@@ -1,0 +1,46 @@
+class Pacebar < Formula
+  desc "Menu bar gauge for Claude Code's 5-hour and weekly usage limits"
+  homepage "https://github.com/childish-sambino/pacebar"
+  url "https://github.com/childish-sambino/pacebar/archive/refs/tags/v0.1.0.tar.gz"
+  sha256 "9b70519730e32633e55bf01f3a69cac37f8d70e18de5a1f66dedebc39b2aee00"
+  license "MIT"
+  head "https://github.com/childish-sambino/pacebar.git", branch: "main"
+
+  depends_on xcode: ["16.0", :build]
+  depends_on macos: :sonoma
+
+  deny_network_access!
+
+  def install
+    system "swift", "build", *std_swift_args, "--product", "Pacebar"
+    contents = prefix/"Pacebar.app/Contents"
+    (contents/"MacOS").install ".build/release/Pacebar"
+    contents.install "Info.plist"
+    # Ad-hoc signing seals Info.plist into the signature.
+    system "codesign", "--force", "--sign", "-", prefix/"Pacebar.app"
+  end
+
+  def caveats
+    <<~EOS
+      Pacebar reads Claude Code's sign-in from your Keychain through /usr/bin/security.
+      Choose Always Allow when macOS asks.
+
+      If you installed Pacebar from a clone with ./install.sh, run ./uninstall.sh
+      in that clone before starting the service, so only one copy runs.
+    EOS
+  end
+
+  service do
+    run opt_prefix/"Pacebar.app/Contents/MacOS/Pacebar"
+    keep_alive successful_exit: false
+    process_type :interactive
+    log_path var/"log/pacebar.log"
+    error_log_path var/"log/pacebar.log"
+  end
+
+  test do
+    system prefix/"Pacebar.app/Contents/MacOS/Pacebar", "--snapshot", testpath/"shots"
+    assert_path_exists testpath/"shots/normal-light.png"
+    system "codesign", "--verify", "--strict", prefix/"Pacebar.app"
+  end
+end
