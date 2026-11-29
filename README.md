@@ -16,3 +16,21 @@ brew services start pacebar
 ```
 
 Homebrew won't load a formula from a third-party tap until you trust it, and `brew services` and `brew upgrade` need to load it.
+
+## Updating a formula
+
+Release the tool first: tag it and create the GitHub release, as its own README's Releasing section says. Then:
+
+1. In `Formula/<name>.rb`, point `url` at the new tag's tarball and set `sha256` to the output of `curl -fsSL <url> | shasum -a 256`.
+2. Commit as `feat: update <name> to X.Y.Z` and push.
+3. Pull the tap into Homebrew's own clone and check it there. Homebrew only installs formulae from a tap, so this has to come after the push:
+
+   ```bash
+   brew update
+   brew audit --strict childish-sambino/tap/<name>
+   brew upgrade childish-sambino/tap/<name>
+   brew test childish-sambino/tap/<name>
+   brew services restart <name>   # for formulae with a service
+   ```
+
+A wrong `sha256` fails the upgrade with a checksum mismatch. Fix it in a new commit, never by moving the tool's tag.
