@@ -1,8 +1,8 @@
 class Pacebar < Formula
   desc "Menu bar gauge for Claude Code's 5-hour and weekly usage limits"
   homepage "https://github.com/childish-sambino/pacebar"
-  url "https://github.com/childish-sambino/pacebar/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "9b70519730e32633e55bf01f3a69cac37f8d70e18de5a1f66dedebc39b2aee00"
+  url "https://github.com/childish-sambino/pacebar/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "b2c70a5f31b52e9d522622e519381b1952faa27b4e84bb17fe5b9a3b3a2e9235"
   license "MIT"
   head "https://github.com/childish-sambino/pacebar.git", branch: "main"
 
@@ -16,6 +16,7 @@ class Pacebar < Formula
     contents = prefix/"Pacebar.app/Contents"
     (contents/"MacOS").install ".build/release/Pacebar"
     contents.install "Info.plist"
+    (contents/"Resources").install "Resources/AppIcon.icns"
     # Ad-hoc signing seals Info.plist into the signature.
     system "codesign", "--force", "--sign", "-", prefix/"Pacebar.app"
   end
