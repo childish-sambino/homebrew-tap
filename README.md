@@ -5,6 +5,7 @@ Homebrew formulae for small macOS tools.
 | Formula | Description |
 |---|---|
 | [`pacebar`](https://github.com/childish-sambino/pacebar) | Menu bar gauge for Claude Code's 5-hour and weekly usage limits |
+| [`blockyard`](https://github.com/childish-sambino/blockyard) | Run Minecraft Bedrock worlds in Docker and build mazes and houses in them |
 
 ## Install Pacebar
 
@@ -16,6 +17,16 @@ brew services start pacebar
 ```
 
 Homebrew won't load a formula from a third-party tap until you trust it, and `brew services` and `brew upgrade` need to load it.
+
+## Install Blockyard
+
+```bash
+brew tap childish-sambino/tap
+brew trust --formula childish-sambino/tap/blockyard
+brew install childish-sambino/tap/blockyard
+```
+
+`brew install` prints caveats covering Docker, Rosetta on Apple silicon, and keeping the dashboard running in the background.
 
 ## Updating a formula
 
