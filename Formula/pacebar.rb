@@ -1,8 +1,8 @@
 class Pacebar < Formula
   desc "Menu bar gauge for Claude Code's 5-hour, weekly, and monthly spend limits"
   homepage "https://github.com/childish-sambino/pacebar"
-  url "https://github.com/childish-sambino/pacebar/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "d9915e0f297c785e9fdbdfa081530219d03e5d4e422bf69ba5db5150f0b79979"
+  url "https://github.com/childish-sambino/pacebar/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "996fc54cf7a48710ded4cfa5856545581b2e7f83c8ef019407b915b4d5b08570"
   license "MIT"
   head "https://github.com/childish-sambino/pacebar.git", branch: "main"
 
