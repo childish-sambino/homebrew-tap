@@ -4,7 +4,7 @@ Homebrew formulae for small macOS tools.
 
 | Formula | Description |
 |---|---|
-| [`pacebar`](https://github.com/childish-sambino/pacebar) | Menu bar gauge for Claude Code's 5-hour and weekly usage limits |
+| [`pacebar`](https://github.com/childish-sambino/pacebar) | Menu bar gauge for Claude Code's 5-hour, weekly, and monthly spend limits |
 | [`blockyard`](https://github.com/childish-sambino/blockyard) | Run Minecraft Bedrock worlds in Docker and build mazes and houses in them |
 
 ## Install Pacebar
