@@ -49,11 +49,14 @@ Release the tool first: tag it and create the GitHub release, as its own README'
 3. Pull the tap into Homebrew's own clone and check it there. Homebrew only installs formulae from a tap, so this has to come after the push:
 
    ```bash
-   brew update
+   brew update --force
+   git -C "$(brew --repo childish-sambino/tap)" log --oneline -1   # should be the commit you just pushed
    brew audit --strict childish-sambino/tap/<name>
    brew upgrade childish-sambino/tap/<name>
    brew test childish-sambino/tap/<name>
    brew services restart <name>   # for formulae with a service
    ```
+
+   Plain `brew update` asks GitHub's API for the tap's latest commit and skips the fetch when the answer hasn't changed. Right after a push, the API can still report the old commit, so `brew update` quietly leaves the old formula in place and the audit checks stale code. `--force` always fetches.
 
 A wrong `sha256` fails the upgrade with a checksum mismatch. Fix it in a new commit, never by moving the tool's tag.
