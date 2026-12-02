@@ -6,6 +6,7 @@ Homebrew formulae for small macOS tools.
 |---|---|
 | [`pacebar`](https://github.com/childish-sambino/pacebar) | Menu bar gauge for Claude Code's 5-hour, weekly, and monthly spend limits |
 | [`blockyard`](https://github.com/childish-sambino/blockyard) | Run Minecraft Bedrock worlds in Docker and build mazes and houses in them |
+| [`backchannel`](https://github.com/childish-sambino/backchannel) | Transcribe iPhone call recordings from Apple Notes with a speaker per side |
 
 ## Install Pacebar
 
@@ -27,6 +28,17 @@ brew install childish-sambino/tap/blockyard
 ```
 
 `brew install` prints caveats covering Docker, Rosetta on Apple silicon, and keeping the dashboard running in the background.
+
+## Install Backchannel
+
+```bash
+brew tap childish-sambino/tap
+brew trust --formula childish-sambino/tap/backchannel
+brew install childish-sambino/tap/backchannel
+backchannel setup
+```
+
+`backchannel setup` downloads the Whisper and voice activity models (about 550 MB) to `~/.cache/whisper`. `brew install` prints caveats covering Full Disk Access.
 
 ## Updating a formula
 
