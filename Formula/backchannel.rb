@@ -8,8 +8,8 @@ class Backchannel < Formula
   license "MIT"
   head "https://github.com/childish-sambino/backchannel.git", branch: "main"
 
-  depends_on :macos
   depends_on "ffmpeg"
+  depends_on :macos
   depends_on "python@3.15"
   depends_on "whisper.cpp"
 
